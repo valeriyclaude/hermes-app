@@ -24,8 +24,9 @@
   // запасной путь — localStorage от прошлого визита.
   // Аудит 25.10: базу принимаем ТОЛЬКО из белого списка — иначе ссылка
   // ?api=https://чужой-сервер увела бы туда X-Dev-Key из localStorage.
-  // localhost.run выдаёт адреса *.lhr.life; локальный запуск — 127.0.0.1/localhost.
-  const apiOk = (u) => /^https:\/\/[a-z0-9-]+\.lhr\.life$/.test(u) ||
+  // localhost.run выдаёт адреса *.lhr.life, с 13.11.2026 — *.app.lhr.life;
+  // локальный запуск — 127.0.0.1/localhost.
+  const apiOk = (u) => /^https:\/\/[a-z0-9-]+(\.app)?\.lhr\.life$/.test(u) ||
     /^http:\/\/(127\.0\.0\.1|localhost)(:\d{1,5})?$/.test(u);
   const clean = (u) => (u || "").trim().replace(/\/+$/, "");
   let API_BASE = clean(params.get("api"));
